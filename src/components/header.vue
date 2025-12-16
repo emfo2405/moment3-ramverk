@@ -45,4 +45,8 @@
         padding: 14px 16px;
         text-decoration: none;
     }
+
+    .router-link-active {
+        background-color: blue;
+    }
 </style>
