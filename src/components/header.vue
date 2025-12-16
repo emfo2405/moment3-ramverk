@@ -1,0 +1,48 @@
+<template>
+    <header>
+        <div class="headerDiv">
+            <h1>Min bokhylla</h1>
+            <nav>
+                <ul>
+                    <li><RouterLink to="/">Startsida</RouterLink></li>
+                    <li><RouterLink to="/info">Info</RouterLink></li>
+                    <li><RouterLink to="/hobby">Hobby</RouterLink></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+</template>
+
+<script setup>
+    import { RouterLink } from 'vue-router';
+</script>
+
+<style scoped>
+    .headerDiv {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px;
+        background-color: brown;
+    }
+
+    h1 {
+        margin: 0px;
+    }
+
+    ul {
+        display: flex;
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        gap: 10px;
+    }
+
+    ul li a {
+        color: white;
+        text-align: center;
+        padding: 14px 16px;
+        text-decoration: none;
+    }
+</style>
