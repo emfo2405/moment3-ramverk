@@ -40,7 +40,7 @@
 </script>
 
 <template>
-  <h1>Fritidsintresse</h1>
+  <h1>Lägg till en bok</h1>
     <bookForm @update-books="getBooks"/>
 
     <Book v-for="book in books" :book="book" :key="book._id" @delete-book="deleteBook"/>

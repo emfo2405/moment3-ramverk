@@ -1,34 +1,102 @@
 <template>
     <form @submit.prevent="addBook">
-    <label for="title">Titel:</label>
-    <input type="text" id="title" name="title" placeholder="Boktitel..." v-model="title">
 
-    <label for="author">Författare:</label>
-    <input type="text" id="author" name="author" placeholder="Författare..." v-model="author">
+         
 
-    <label for="published">Publicerad:</label>
-    <input type="number" id="published" name="published" placeholder="Publicerad..." v-model.number="published" max="9999">
+        <div class="formContent">
+    <label for="title">Titel:</label><br>
+    <input type="text" id="title" name="title" placeholder="Boktitel..." v-model="title"><br>
 
+    <label for="author">Författare:</label><br>
+    <input type="text" id="author" name="author" placeholder="Författare..." v-model="author"><br>
+
+    <label for="published">Publicerad:</label><br>
+    <input type="number" id="published" name="published" placeholder="Publicerad..." v-model.number="published" max="9999"><br>
+
+    <div class="radio">
+    <p>Läst:</p>
     <input type="radio" id="true" name="read" :value="true" v-model="read">
     <label for="true">Ja</label>
     <input type="radio" id="false" name="read" :value="false" v-model="read">
-    <label for="false">Nej</label>
+    <label for="false">Nej</label><br>
+    </div>
 
-    <label for="review">Betyg:</label>
-    <input type="number" id="review" name="review" placeholder="Betyg..." v-model.number="review" min="0" max="10" step="1">
+    <label for="review">Betyg:</label><br>
+    <input type="number" id="review" name="review" placeholder="Betyg..." v-model.number="review" min="0" max="10" step="1"><br>
 
     <input type="submit" value="Lägg till">
+    </div>
     </form>
 
+    <div class="errorDiv">
     <p class="error" v-if="error">{{ error }}</p>
+   </div>
 
     
 </template>
 
 <style scoped>
     form {
-        background-color: blue;
+        background-color: blanchedalmond;
+        width: 50%;
+        margin: 0 auto;
+        border: 2px solid rgb(94, 72, 51);
+        border-radius: 10px;
+        display: flex;
+        justify-content: center;
     }
+
+    .formContent {
+        width: 100%;
+        max-width: 800px;
+        padding: 20px;
+    }
+
+    form input[type=text], [type=number]{
+        display: block;
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-bottom: 2px solid rgb(94, 72, 51);
+        box-sizing: border-box;
+        background-color: blanchedalmond;
+    }
+
+.radio {
+    margin: 8px;
+    margin-top: -15px;
+}
+
+.radio p{
+    margin-bottom: 5px;
+}
+
+.radio label {
+    padding: 5px;
+}
+
+form input[type=submit] {
+    padding: 10px;
+    display: block;
+    margin: 0 auto;
+    background-color: blanchedalmond;
+    border-radius: 10px;
+    border: 2px solid rgb(94, 72, 51);
+}
+
+form input[type=submit]:hover {
+    background-color: rgb(253, 239, 219);
+    cursor: pointer;
+    
+}
+
+.errorDiv {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: rgb(116, 26, 26);
+}
+
 </style>
 
 <script setup>
