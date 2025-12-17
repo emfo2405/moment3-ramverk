@@ -25,6 +25,12 @@
     
 </template>
 
+<style scoped>
+    form {
+        background-color: blue;
+    }
+</style>
+
 <script setup>
     import {ref} from 'vue';
 

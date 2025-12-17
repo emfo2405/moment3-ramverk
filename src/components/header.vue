@@ -23,11 +23,12 @@
         align-items: center;
         justify-content: space-between;
         padding: 10px;
-        background-color: brown;
+        background-color: rgb(94, 72, 51);
     }
 
     h1 {
         margin: 0px;
+        color: white;
     }
 
     ul {
@@ -42,11 +43,12 @@
     ul li a {
         color: white;
         text-align: center;
-        padding: 14px 16px;
+        padding: 20px 16px;
         text-decoration: none;
     }
 
     .router-link-active {
-        background-color: blue;
+        text-decoration: underline;
+        text-underline-offset: 3px;
     }
 </style>
