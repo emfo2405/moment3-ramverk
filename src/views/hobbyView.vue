@@ -2,22 +2,21 @@
     import Book from '@/components/book.vue';
     import { ref } from 'vue';
 
-    const books = ref ([{
-        _id: "1",
-        Author: "Sally Rooney",
-        Title: "Intermezzo",
-        Review: 5,
-        Read: true,
-        Published: 2024
-    }, 
-    {
-                _id: "2",
-        Author: "Sally Rooney",
-        Title: "Normal People",
-        Review: 5,
-        Read: true,
-        Published: 2017
-    }])
+    const books = ref ([])
+
+    const getBooks = async () => {
+        try {
+            const res = await fetch("https://fritidsintresse-ramverk.onrender.com/books")
+
+            if(res.ok) {
+                const data = await res.json();
+
+                books.value = data;
+            }
+        } catch (error) {
+            console.log("There was an error: " + error)
+        }
+    }
 </script>
 
 <template>
