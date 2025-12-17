@@ -1,6 +1,7 @@
 <script setup>
     import Book from '@/components/book.vue';
     import { ref, onMounted } from 'vue';
+    import bookForm from '@/components/bookForm.vue';
 
     const books = ref ([])
 
@@ -39,6 +40,8 @@
 
 <template>
   <h1>Fritidsintresse</h1>
+    <bookForm />
+
     <Book v-for="book in books" :book="book" :key="book._id" @delete-book="deleteBook"/>
 </template>
 

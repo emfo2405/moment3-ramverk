@@ -1,26 +1,92 @@
 <template>
-    <form>
+    <form @submit.prevent="addBook">
     <label for="title">Titel:</label>
-    <input type="text" id="title" name="title" placeholder="Boktitel...">
+    <input type="text" id="title" name="title" placeholder="Boktitel..." v-model="title">
 
     <label for="author">Författare:</label>
-    <input type="text" id="author" name="author" placeholder="Författare...">
-
-    <label for="review">Betyg:</label>
-    <input type="text" id="review" name="review" placeholder="Betyg...">
-
-    <input type="radio" id="true" name="read" value="true">
-    <label for="true">Ja</label>
-    <input type="radio" id="false" name="read" value="false">
-    <label for="false">Nej</label>
+    <input type="text" id="author" name="author" placeholder="Författare..." v-model="author">
 
     <label for="published">Publicerad:</label>
-    <input type="text" id="published" name="published" placeholder="Publicerad...">
+    <input type="number" id="published" name="published" placeholder="Publicerad..." v-model.number="published" max="9999">
+
+    <input type="radio" id="true" name="read" :value="true" v-model="read">
+    <label for="true">Ja</label>
+    <input type="radio" id="false" name="read" :value="false" v-model="read">
+    <label for="false">Nej</label>
+
+    <label for="review">Betyg:</label>
+    <input type="number" id="review" name="review" placeholder="Betyg..." v-model.number="review" min="0" max="10" step="1">
 
     <input type="submit" value="Lägg till">
     </form>
 
-    <p class="error"></p>
+    <p class="error" v-if="error">{{ error }}</p>
 
     
 </template>
+
+<script setup>
+    import {ref} from 'vue';
+
+    const title = ref("");
+    const author = ref("");
+    const review = ref("");
+    const read = ref("");
+    const published = ref("");
+    const error = ref("");
+    
+
+    const addBook = async () => {
+        if(title.value.length < 1) {
+            error.value = "Skriv in en titel";
+            return;
+        }
+        if (author.value.length < 4) {
+            error.value = "Skriv in författarens namn";
+            return;
+        } 
+
+               if (isNaN(published.value) || published.value > 9999 || published.value === "") {
+            error.value = "Skriv in ett giltigt år";
+            return;
+        } 
+
+                if (read.value === "") {
+            error.value = "Välj om boken är läst eller inte";
+            return;
+} 
+
+        if (isNaN(review.value) || review.value < 0 || review.value > 10 || review.value === "") {
+            error.value = "Skriv in ett betyg mellan 0 och 10";
+            return;
+        } 
+
+            error.value = "";
+
+            const data = {
+                Title: title.value,
+                Author: author.value,
+                Review: review.value,
+                Read: read.value,
+                Published: published.value
+            }
+
+            try {
+                const res = await fetch("https://fritidsintresse-ramverk.onrender.com/books/", {
+                    method: "POST",
+                    headers: {
+                        "content-type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                })
+
+                if(res.ok) {
+                    console.log("OK!")
+                }
+
+            } catch (error) {
+                console.log("There was an error: " + error);
+            }
+        }
+    
+</script>
