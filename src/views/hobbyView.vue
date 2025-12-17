@@ -21,11 +21,25 @@
             console.log("There was an error: " + error)
         }
     }
+
+    const deleteBook = async (_id) => {
+        try {
+            const res = await fetch("https://fritidsintresse-ramverk.onrender.com/books/" + _id, {
+                method: "DELETE"
+            });
+
+            if(res.ok) {
+                getBooks();
+            }
+        } catch (error) {
+            console.log("There was an error: " + error)
+        }
+    }
 </script>
 
 <template>
   <h1>Fritidsintresse</h1>
-    <Book v-for="book in books" :book="book" :key="book._id"/>
+    <Book v-for="book in books" :book="book" :key="book._id" @delete-book="deleteBook"/>
 </template>
 
 <style scoped></style>
