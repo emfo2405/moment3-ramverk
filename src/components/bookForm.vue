@@ -35,6 +35,7 @@
     const published = ref("");
     const error = ref("");
     
+    const emits = defineEmits(["updateBooks"]);
 
     const addBook = async () => {
         if(title.value.length < 1) {
@@ -81,7 +82,14 @@
                 })
 
                 if(res.ok) {
-                    console.log("OK!")
+                    emits("updateBooks");
+
+                    //Rensa fält i formuläret
+                    title.value = "";
+                    author.value = "";
+                    published.value = "";
+                    review.value = "";
+                    read.value = "";
                 }
 
             } catch (error) {

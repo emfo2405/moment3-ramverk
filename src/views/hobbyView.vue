@@ -31,6 +31,7 @@
 
             if(res.ok) {
                 getBooks();
+                
             }
         } catch (error) {
             console.log("There was an error: " + error)
@@ -40,7 +41,7 @@
 
 <template>
   <h1>Fritidsintresse</h1>
-    <bookForm />
+    <bookForm @update-books="getBooks"/>
 
     <Book v-for="book in books" :book="book" :key="book._id" @delete-book="deleteBook"/>
 </template>
