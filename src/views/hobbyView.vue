@@ -42,8 +42,16 @@
 <template>
   <h1>Lägg till en bok</h1>
     <bookForm @update-books="getBooks"/>
-
+<h2>Mina böcker</h2>
     <Book v-for="book in books" :book="book" :key="book._id" @delete-book="deleteBook"/>
 </template>
 
-<style scoped></style>
+<style scoped>
+    h1 {
+        text-align: center;
+    }
+
+    h2 {
+        text-align: center;
+    }
+</style>

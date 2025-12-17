@@ -104,9 +104,9 @@ form input[type=submit]:hover {
 
     const title = ref("");
     const author = ref("");
-    const review = ref("");
+    const review = ref(null);
     const read = ref("");
-    const published = ref("");
+    const published = ref(null);
     const error = ref("");
     
     const emits = defineEmits(["updateBooks"]);
@@ -121,7 +121,7 @@ form input[type=submit]:hover {
             return;
         } 
 
-               if (isNaN(published.value) || published.value > 9999 || published.value === "") {
+               if (isNaN(published.value) || published.value > 9999 || published.value === null) {
             error.value = "Skriv in ett giltigt år";
             return;
         } 
@@ -131,9 +131,12 @@ form input[type=submit]:hover {
             return;
 } 
 
-        if (isNaN(review.value) || review.value < 0 || review.value > 10 || review.value === "") {
+    if (review.value !== null) {
+                if (isNaN(review.value) || review.value < 0 || review.value > 10) {
             error.value = "Skriv in ett betyg mellan 0 och 10";
             return;
+    }
+
         } 
 
             error.value = "";
@@ -141,9 +144,12 @@ form input[type=submit]:hover {
             const data = {
                 Title: title.value,
                 Author: author.value,
-                Review: review.value,
                 Read: read.value,
                 Published: published.value
+            }
+
+            if(review.value !== null) {
+                data.Review = review.value
             }
 
             try {
@@ -161,8 +167,8 @@ form input[type=submit]:hover {
                     //Rensa fält i formuläret
                     title.value = "";
                     author.value = "";
-                    published.value = "";
-                    review.value = "";
+                    published.value = null;
+                    review.value = null;
                     read.value = "";
                 }
 
