@@ -1,15 +1,17 @@
 <template>
     <header>
         <div class="headerDiv">
+            <div class="menuRow">
             <h1>Min bokhylla</h1>
 
             <button class="menuButton" @click="toggleMenu">Meny</button>
+            </div>
 
             <nav v-bind:class="{open: openMenu}">
                 <ul>
-                    <li><RouterLink to="/">Startsida</RouterLink></li>
-                    <li><RouterLink to="/info">Info</RouterLink></li>
-                    <li><RouterLink to="/hobby">Hobby</RouterLink></li>
+                    <li><RouterLink to="/" @click="closeMenu">Startsida</RouterLink></li>
+                    <li><RouterLink to="/info" @click="closeMenu">Info</RouterLink></li>
+                    <li><RouterLink to="/hobby" @click="closeMenu">Hobby</RouterLink></li>
                 </ul>
             </nav>
         </div>
@@ -23,7 +25,11 @@
     const openMenu = ref(false)
 
     const toggleMenu = () => {
-        openMenu.value = !openMenu.value
+        openMenu.value = !openMenu.value;
+    }
+
+    const closeMenu = () => {
+        openMenu.value = false;
     }
 
 
@@ -67,6 +73,17 @@
 
     .menuButton {
         display: none;
+        padding: 8px;
+        border-radius: 5px;
+        border: 2px solid blanchedalmond;
+        background-color: rgb(94, 72, 51);
+        color: white;
+        margin: 5px;
+        cursor: pointer;
+    }
+
+    .menuButton:hover {
+        background-color: rgba(121, 94, 70, 1);
     }
 
     @media (max-width: 800px) {
@@ -76,12 +93,34 @@
 
         nav {
             display: none;
+            width: 100%;
+        }
+
+        .headerDiv {
+            flex-direction: column;
+            align-items: flex-start;
         }
 
         nav.open {
-            display: block;
+            display: flex;
+            flex-direction: column;
         }
 
+        ul {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        li {
+            margin: 10px;
+        }
+
+        .menuRow {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+        }
 
     }
 </style>
