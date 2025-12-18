@@ -2,7 +2,10 @@
     <header>
         <div class="headerDiv">
             <h1>Min bokhylla</h1>
-            <nav>
+
+            <button class="menuButton" @click="toggleMenu">Meny</button>
+
+            <nav v-bind:class="{open: openMenu}">
                 <ul>
                     <li><RouterLink to="/">Startsida</RouterLink></li>
                     <li><RouterLink to="/info">Info</RouterLink></li>
@@ -14,7 +17,17 @@
 </template>
 
 <script setup>
+    import {ref} from 'vue';
     import { RouterLink } from 'vue-router';
+
+    const openMenu = ref(false)
+
+    const toggleMenu = () => {
+        openMenu.value = !openMenu.value
+    }
+
+
+
 </script>
 
 <style scoped>
@@ -50,5 +63,25 @@
     .router-link-active {
         text-decoration: underline;
         text-underline-offset: 3px;
+    }
+
+    .menuButton {
+        display: none;
+    }
+
+    @media (max-width: 800px) {
+        .menuButton {
+            display: block;
+        }
+
+        nav {
+            display: none;
+        }
+
+        nav.open {
+            display: block;
+        }
+
+
     }
 </style>
