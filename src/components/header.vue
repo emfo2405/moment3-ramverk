@@ -11,10 +11,11 @@
                 <ul>
                     <li><RouterLink to="/" @click="closeMenu">Startsida</RouterLink></li>
                     <li><RouterLink to="/info" @click="closeMenu">Info</RouterLink></li>
-                    <li><RouterLink to="/hobby" @click="closeMenu">Hobby</RouterLink></li>
+                    <li><RouterLink to="/hobby" @click="closeMenu">Böcker</RouterLink></li>
                 </ul>
             </nav>
         </div>
+        <img src="/bookheader.jpg"></img>
     </header>
 </template>
 
@@ -84,6 +85,11 @@
 
     .menuButton:hover {
         background-color: rgba(121, 94, 70, 1);
+    }
+
+        img {
+        width: 100%;
+        opacity: 0.7;
     }
 
     @media (max-width: 800px) {

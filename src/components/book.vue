@@ -37,7 +37,8 @@ button {
 
 button:hover {
     cursor: pointer;
-    background-color: blanchedalmond;
+    background-color: rgba(197, 142, 142, 1);
+
 
 }
 

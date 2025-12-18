@@ -2,7 +2,6 @@
 
 <template>
    
-    <img src="/bookheader.jpg"></img>
      <h1>Min hobby</h1>
      <p>Mitt fritidsintresse är att läsa. Jag läser oftast contemporary fiction men 
         gillar nog böcker i de flesta genrer. En av mina favoritförfattare är Sally
@@ -13,11 +12,6 @@
 </template>
 
 <style scoped>
-    img {
-        width: 100%;
-        opacity: 0.7;
-    }
-
     h1 {
         text-align: center;
     }
