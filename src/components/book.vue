@@ -22,14 +22,14 @@
 <style scoped>
 .bookPresentation {
     border: 2px solid rgb(94, 72, 51);
-    width: 40%;
+    width: 50%;
     margin: 0 auto;
     margin-bottom: 30px;
     padding: 20px;
 }
 
 button {
-    padding: 5px;
+    padding: 6px;
     border: 2px solid rgb(94, 72, 51);
     border-radius: 10px;
     background-color: blanchedalmond;
@@ -41,6 +41,20 @@ button:hover {
 
 
 }
+
+    @media (max-width: 800px) {
+        .bookPresentation {
+            width: 80%;
+        }
+        
+    }
+
+        @media (min-width: 1600px) {
+        .bookPresentation {
+            width: 700px;
+        }
+        
+    }
 
 
 </style>

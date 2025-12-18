@@ -97,6 +97,20 @@ form input[type=submit]:hover {
     color: rgb(116, 26, 26);
 }
 
+    @media (max-width: 800px) {
+        form {
+            width: 80%;
+        }
+        
+    }
+
+        @media (min-width: 1600px) {
+        form {
+            width: 700px;
+        }
+        
+    }
+
 </style>
 
 <script setup>
