@@ -35,4 +35,18 @@
         padding: 25px;
         margin: 0 auto;
     }
+
+        @media (max-width: 800px) {
+        p{
+            width: 70%;
+        }
+        
+    }
+
+        @media (min-width: 1600px) {
+        p{
+            width: 700px;
+        }
+        
+    }
 </style>
